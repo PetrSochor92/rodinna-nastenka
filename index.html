@@ -1,0 +1,2571 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rodinná nástěnka</title>
+  <style>
+    :root {
+      --bg: #fff9f0;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #ea580c;
+      --gold: #d97706;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 0 1 auto;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      white-space: nowrap;
+    }
+
+    .badge-danger {
+      background: #fef2f2;
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .badge-gold {
+      background: #fffbeb;
+      color: #b45309;
+      border-color: #fde68a;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 6px;
+      scrollbar-width: thin;
+      max-width: 100%;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { background: var(--surface-alt); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      max-width: 100%;
+      min-width: 0;
+      flex: 0 1 auto;
+    }
+
+    .active-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 9px 3px 5px;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .initials-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.76rem;
+      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .active-switcher select {
+      border: none;
+      background: transparent;
+      font-weight: 700;
+      font-size: 0.83rem;
+      padding: 2px 2px;
+      width: auto;
+      max-width: 165px;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn:hover { background: var(--surface-alt); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-danger {
+      background: #fef2f2;
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+    .btn-success {
+      background: #f0fdf4;
+      color: var(--success);
+      border-color: #bbf7d0;
+    }
+    .btn-sm { padding: 4px 8px; font-size: 0.78rem; border-radius: 8px; }
+
+    @media (max-width: 640px) {
+      .app-header {
+        padding: 8px 10px;
+        gap: 8px;
+      }
+      .brand h1 {
+        font-size: 0.98rem;
+      }
+      .active-switcher select {
+        max-width: 120px;
+        font-size: 0.78rem;
+      }
+      .btn, .tab-btn {
+        padding: 5px 9px;
+        font-size: 0.78rem;
+      }
+    }
+
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card:last-child { margin-bottom: 0; }
+
+    .card h2, .card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .board-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .board-layout { grid-template-columns: 1fr; }
+    }
+
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .member-col {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .member-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .member-name {
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .points-pill {
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      white-space: nowrap;
+    }
+
+    .points-pill.negative {
+      background: #fef2f2;
+      color: var(--danger);
+    }
+
+    .task-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+
+    .task-item.done { opacity: 0.82; background: #f0fdf4; border-color: #bbf7d0; }
+    .task-item.pending { background: #fffbeb; border-color: #fde68a; }
+    .task-title { font-weight: 600; margin-bottom: 4px; }
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .task-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .form-row > * { flex: 1 1 140px; }
+
+    .catalog-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: var(--surface-alt);
+    }
+
+    .kid-hero {
+      background: linear-gradient(135deg, #eff6ff 0%, #fef3c7 50%, #dcfce7 100%);
+      border: 2px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .kid-points-big {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #1d4ed8;
+    }
+
+    .travel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .travel-card {
+      border: 2px solid #f59e0b;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .trophy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .trophy-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      background: #fff;
+    }
+
+    .trophy-card.earned {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+
+    .trophy-card.locked {
+      opacity: 0.68;
+      background: #f8fafc;
+    }
+
+    .muted { color: var(--muted); font-size: 0.86rem; }
+    .small { font-size: 0.8rem; }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      max-width: calc(100vw - 36px);
+      z-index: 100;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 90;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 18px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+    }
+
+    .qr-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      background: var(--surface-alt);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      max-width: 100%;
+    }
+
+    .chart-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "rodinna_nastelka_v1";
+      const ROOM_MIRROR_PREFIX = "rn_room_mirror_";
+      const DEFICIT_WEEKLY_RATE = 0.10; // 10 % týdně při deficitu
+
+      const DEFAULT_SANCTIONS = [
+        { id: "s1", title: "Nesplněný domluvený úkol", points: 10 },
+        { id: "s2", title: "Neuklizené hračky nebo věci na zemi", points: 8 },
+        { id: "s3", title: "Pozdní příchod domů nebo ke stolu", points: 10 },
+        { id: "s4", title: "Hádka nebo hrubé mluvení se sourozencem", points: 12 },
+        { id: "s5", title: "Nevyčištěné zuby ráno nebo večer", points: 6 },
+        { id: "s6", title: "Přetahování času u obrazovek / mobilu", points: 15 },
+        { id: "s7", title: "Nechání špinavého nádobí nebo obalů", points: 6 },
+        { id: "s8", title: "Nezapsané domácí úkoly nebo příprava do školy", points: 10 },
+        { id: "s9", title: "Bouchnutí dveřmi nebo vztekání", points: 10 },
+        { id: "s10", title: "Nerespektování domluvené večerky", points: 12 },
+        { id: "s11", title: "Zapomenutá taška či oblečení mimo své místo", points: 6 },
+        { id: "s12", title: "Špatné chování při společném jídle", points: 8 },
+        { id: "s13", title: "Neochota pomoci s běžným chodem domácnosti", points: 10 },
+        { id: "s14", title: "Zničení nebo poškození věci z nepozornosti", points: 20 },
+        { id: "s15", title: "Nezavření vchodových dveří nebo branky", points: 10 },
+        { id: "s16", title: "Zamlžení pravdy nebo výmluvy", points: 15 },
+        { id: "s17", title: "Nevynesený odpad nebo neuklizený stůl", points: 8 },
+        { id: "s18", title: "Rušení ostatních při práci, učení nebo odpočinku", points: 8 },
+        { id: "s19", title: "Zbytečné plýtvání jídlem nebo vodou", points: 8 },
+        { id: "s20", title: "Opakované ignorování výzvy rodiče", points: 15 }
+      ];
+
+      const DEFAULT_BENEFITS = [
+        { id: "ben1", title: "Výběr večerní pohádky nebo filmu", category: "Večer a zábava", points: 20 },
+        { id: "ben2", title: "20 minut hraní nebo tabletu navíc", category: "Obrazovky a hry", points: 25 },
+        { id: "ben3", title: "Společné pečení palačinek nebo vaflí", category: "Jídlo a dobroty", points: 30 },
+        { id: "ben4", title: "Odložení večerky o 15 minut", category: "Večer a zábava", points: 20 },
+        { id: "ben5", title: "Odložení večerky o 30 minut o víkendu", category: "Večer a zábava", points: 35 },
+        { id: "ben6", title: "Vynechání jednoho drobného úkolu na den", category: "Úlevy z úkolů", points: 35 },
+        { id: "ben7", title: "Snídaně do postele o víkendu", category: "Jídlo a dobroty", points: 40 },
+        { id: "ben8", title: "Výběr rodinné večeře", category: "Jídlo a dobroty", points: 45 },
+        { id: "ben9", title: "Výběr rodinné deskové hry", category: "Společný čas", points: 20 },
+        { id: "ben10", title: "30 minut hraní na konzoli / PC navíc", category: "Obrazovky a hry", points: 35 },
+        { id: "ben11", title: "45 minut hraní her navíc", category: "Obrazovky a hry", points: 50 },
+        { id: "ben12", title: "60 minut hraní her o víkendu", category: "Obrazovky a hry", points: 65 },
+        { id: "ben13", title: "Malá sladkost nebo zmrzlina na výletě", category: "Jídlo a dobroty", points: 25 },
+        { id: "ben14", title: "Horká čokoláda se šlehačkou", category: "Jídlo a dobroty", points: 25 },
+        { id: "ben15", title: "Domácí kino s popcornem", category: "Večer a zábava", points: 40 },
+        { id: "ben16", title: "Přespání v obýváku nebo stavba bunkru", category: "Večer a zábava", points: 45 },
+        { id: "ben17", title: "Pozvání kamaráda na návštěvu", category: "Společný čas", points: 45 },
+        { id: "ben18", title: "Výběr cíle víkendové procházky", category: "Výlety a zážitky", points: 30 },
+        { id: "ben19", title: "Návštěva bazénu nebo koupaliště", category: "Výlety a zážitky", points: 55 },
+        { id: "ben20", title: "Návštěva ZOO nebo DinoParku", category: "Výlety a zážitky", points: 90 },
+        { id: "ben21", title: "Nová knížka nebo komiks dle výběru", category: "Dárky a věci", points: 60 },
+        { id: "ben22", title: "Nové výtvarné potřeby / pastelky / blok", category: "Dárky a věci", points: 45 },
+        { id: "ben23", title: "Samolepkový arch nebo drobnost", category: "Dárky a věci", points: 20 },
+        { id: "ben24", title: "20 minut čtení před spaním s baterkou", category: "Večer a zábava", points: 15 },
+        { id: "ben25", title: "Výběr hudby v autě na cestu", category: "Společný čas", points: 15 },
+        { id: "ben26", title: "Společné tvoření nebo modelování", category: "Společný čas", points: 25 },
+        { id: "ben27", title: "Domácí milkshake nebo ovocný pohár", category: "Jídlo a dobroty", points: 30 },
+        { id: "ben28", title: "Pizza večer doma", category: "Jídlo a dobroty", points: 50 },
+        { id: "ben29", title: "Vlastní vaření s rodičem (od polévky po dezert)", category: "Jídlo a dobroty", points: 45 },
+        { id: "ben30", title: "Palačinky na přání s oblíbenou náplní", category: "Jídlo a dobroty", points: 35 },
+        { id: "ben31", title: "15 minut sledování oblíbeného seriálu navíc", category: "Obrazovky a hry", points: 20 },
+        { id: "ben32", title: "30 minut sledování pohádek / videí", category: "Obrazovky a hry", points: 30 },
+        { id: "ben33", title: "Výměna jednoho úkolu se sourozencem po dohodě", category: "Úlevy z úkolů", points: 25 },
+        { id: "ben34", title: "Volný den od úklidu pokoje (1 den)", category: "Úlevy z úkolů", points: 40 },
+        { id: "ben35", title: "Odklad úklidu stolu o 1 den", category: "Úlevy z úkolů", points: 20 },
+        { id: "ben36", title: "Právo prvního výběru při rozdělování dobrot", category: "Společný čas", points: 20 },
+        { id: "ben37", title: "Rodinný turnaj v deskovce / kartách", category: "Společný čas", points: 35 },
+        { id: "ben38", title: "Večerní společenská hra před spaním", category: "Večer a zábava", points: 25 },
+        { id: "ben39", title: "Návštěva trampolínového nebo dětského centra", category: "Výlety a zážitky", points: 75 },
+        { id: "ben40", title: "Výlet na rozhlednu nebo hrad", category: "Výlety a zážitky", points: 65 },
+        { id: "ben41", title: "Cyklovýlet se zastávkou na svačinu", category: "Výlety a zážitky", points: 50 },
+        { id: "ben42", title: "Návštěva kina na dětský film", category: "Výlety a zážitky", points: 85 },
+        { id: "ben43", title: "Malá stavebnice nebo figurka", category: "Dárky a věci", points: 70 },
+        { id: "ben44", title: "Nová společenská nebo karetní hra", category: "Dárky a věci", points: 80 },
+        { id: "ben45", title: "Vlastní tričko nebo čepice s motivem", category: "Dárky a věci", points: 85 },
+        { id: "ben46", title: "Speciální víkendový dezert z cukrárny", category: "Jídlo a dobroty", points: 40 },
+        { id: "ben47", title: "Domácí zmrzlina z ovoce", category: "Jídlo a dobroty", points: 30 },
+        { id: "ben48", title: "15 minut volného času u tabletu před večeří", category: "Obrazovky a hry", points: 20 },
+        { id: "ben49", title: "Bonusová herní session s rodičem (20 min)", category: "Společný čas", points: 30 },
+        { id: "ben50", title: "VIP den – výběr programu na celé odpoledne", category: "Výlety a zážitky", points: 100 },
+        { id: "ben51", title: "Velká odměna – vysněný dárek do 200 bodů", category: "Dárky a věci", points: 200 },
+        { id: "ben52", title: "Speciální rodinný den jen pro oslavence / šampiona", category: "Výlety a zážitky", points: 120 }
+      ];
+
+      const TROPHY_CATALOG = [
+        { id: "tr1", icon: "🌟", name: "První krůčky", tip: "Získej alespoň 20 bodů", check: (m) => m.points >= 20 },
+        { id: "tr2", icon: "🐷", name: "Malý investor", tip: "Ulož alespoň 15 bodů do fondů", check: (m) => (m.safeInvested + m.riskInvested) >= 15 },
+        { id: "tr3", icon: "🏆", name: "Pohár šampiona", tip: "Dosáhni alespoň 100 bodů", check: (m) => m.points >= 100 },
+        { id: "tr4", icon: "⚡", name: "Rychlý start", tip: "Splň alespoň 1 úkol", check: (m, st) => countDoneTasks(m.id, st) >= 1 },
+        { id: "tr5", icon: "🔥", name: "Třikrát a dost", tip: "Splň alespoň 3 úkoly", check: (m, st) => countDoneTasks(m.id, st) >= 3 },
+        { id: "tr6", icon: "💪", name: "Pracant týdne", tip: "Splň alespoň 5 úkolů", check: (m, st) => countDoneTasks(m.id, st) >= 5 },
+        { id: "tr7", icon: "🚀", name: "Desítka v kapse", tip: "Splň alespoň 10 úkolů", check: (m, st) => countDoneTasks(m.id, st) >= 10 },
+        { id: "tr8", icon: "💎", name: "Dvacítka hvězd", tip: "Splň alespoň 20 úkolů", check: (m, st) => countDoneTasks(m.id, st) >= 20 },
+        { id: "tr9", icon: "🛡️", name: "Strážce bezpečí", tip: "Ulož alespoň 30 bodů do bezpečného fondu", check: (m) => m.safeInvested >= 30 },
+        { id: "tr10", icon: "🏦", name: "Trezorový mistr", tip: "Ulož alespoň 80 bodů do bezpečného fondu", check: (m) => m.safeInvested >= 80 },
+        { id: "tr11", icon: "🎲", name: "Odvážný hráč", tip: "Ulož alespoň 20 bodů do rizikového fondu", check: (m) => m.riskInvested >= 20 },
+        { id: "tr12", icon: "📈", name: "Velký investor", tip: "Měj celkem 120+ bodů ve fondech", check: (m) => (m.safeInvested + m.riskInvested) >= 120 },
+        { id: "tr13", icon: "🎯", name: "Padesátka", tip: "Dosáhni alespoň 50 bodů", check: (m) => m.points >= 50 },
+        { id: "tr14", icon: "👑", name: "Dvoustovka", tip: "Dosáhni alespoň 200 bodů", check: (m) => m.points >= 200 },
+        { id: "tr15", icon: "🌈", name: "Pětisetovka", tip: "Dosáhni alespoň 500 bodů", check: (m) => m.points >= 500 },
+        { id: "tr16", icon: "🎁", name: "První odměna", tip: "Získej nebo požádej o benefit", check: (m, st) => st.benefitRequests.some((r) => r.memberId === m.id) },
+        { id: "tr17", icon: "🎉", name: "Sběratel zážitků", tip: "Měj alespoň 3 žádosti/čerpání benefitů", check: (m, st) => st.benefitRequests.filter((r) => r.memberId === m.id).length >= 3 },
+        { id: "tr18", icon: "🧹", name: "Čistý stůl", tip: "Splň alespoň 2 úkoly s 10+ body", check: (m, st) => st.tasks.filter((t) => t.memberId === m.id && t.completed && t.points >= 10).length >= 2 },
+        { id: "tr19", icon: "☀️", name: "Ranní ptáče", tip: "Splň alespoň 4 úkoly", check: (m, st) => countDoneTasks(m.id, st) >= 4 },
+        { id: "tr20", icon: "🌙", name: "Večerní klid", tip: "Splň alespoň 6 úkoly", check: (m, st) => countDoneTasks(m.id, st) >= 6 },
+        { id: "tr21", icon: "🧭", name: "Vytrvalec", tip: "Splň alespoň 8 úkolů", check: (m, st) => countDoneTasks(m.id, st) >= 8 },
+        { id: "tr22", icon: "🏅", name: "Zlatá medaile", tip: "Dosáhni alespoň 150 bodů", check: (m) => m.points >= 150 },
+        { id: "tr23", icon: "🥈", name: "Stříbrná medaile", tip: "Dosáhni alespoň 75 bodů", check: (m) => m.points >= 75 },
+        { id: "tr24", icon: "🥉", name: "Bronzová medaile", tip: "Dosáhni alespoň 35 bodů", check: (m) => m.points >= 35 },
+        { id: "tr25", icon: "🌱", name: "První vklad", tip: "Vlož alespoň 1 bod do kteréhokoliv fondu", check: (m) => (m.safeInvested + m.riskInvested) >= 1 },
+        { id: "tr26", icon: "💼", name: "Portfolio manažer", tip: "Měj peníze v obou fondech zároveň", check: (m) => m.safeInvested > 0 && m.riskInvested > 0 },
+        { id: "tr27", icon: "⚓", name: "Bezpečný přístav", tip: "Měj v bezpečném fondu alespoň 50 bodů", check: (m) => m.safeInvested >= 50 },
+        { id: "tr28", icon: "⚡", name: "Rizikový průzkumník", tip: "Měj v rizikovém fondu alespoň 50 bodů", check: (m) => m.riskInvested >= 50 },
+        { id: "tr29", icon: "🔄", name: "Návrat do plusu", tip: "Měj kladný zůstatek bodů (> 0)", check: (m) => m.points > 0 },
+        { id: "tr30", icon: "🛡️", name: "Bez dluhů", tip: "Neměj záporný zůstatek bodů", check: (m) => m.points >= 0 },
+        { id: "tr31", icon: "🎓", name: "Chytrá hlavička", tip: "Splň alespoň 7 úkolů", check: (m, st) => countDoneTasks(m.id, st) >= 7 },
+        { id: "tr32", icon: "🧩", name: "Skvělý pomocník", tip: "Splň alespoň 9 úkolů", check: (m, st) => countDoneTasks(m.id, st) >= 9 },
+        { id: "tr33", icon: "🎇", name: "Ohňostroj úspěchů", tip: "Splň alespoň 12 úkolů", check: (m, st) => countDoneTasks(m.id, st) >= 12 },
+        { id: "tr34", icon: "🌠", name: "Hvězdný týden", tip: "Splň alespoň 15 úkolů", check: (m, st) => countDoneTasks(m.id, st) >= 15 },
+        { id: "tr35", icon: "🏰", name: "Král nástěnky", tip: "Dosáhni alespoň 300 bodů", check: (m) => m.points >= 300 },
+        { id: "tr36", icon: "🔮", name: "Vizionář", tip: "Dosáhni alespoň 400 bodů", check: (m) => m.points >= 400 },
+        { id: "tr37", icon: "🍉", name: "Letní energie", tip: "Splň alespoň 1 úkol s 15+ body", check: (m, st) => st.tasks.some((t) => t.memberId === m.id && t.completed && t.points >= 15) },
+        { id: "tr38", icon: "📚", name: "Poctivá příprava", tip: "Vezmi si nebo splň alespoň 2 úkoly", check: (m, st) => st.tasks.filter((t) => t.memberId === m.id).length >= 2 },
+        { id: "tr39", icon: "🎨", name: "Kreativní duše", tip: "Měj uloženo alespoň 25 bodů ve fondech", check: (m) => (m.safeInvested + m.riskInvested) >= 25 },
+        { id: "tr40", icon: "🧸", name: "Kamarádský duch", tip: "Získej alespoň 40 bodů", check: (m) => m.points >= 40 },
+        { id: "tr41", icon: "🎈", name: "Radostný den", tip: "Získej alespoň 60 bodů", check: (m) => m.points >= 60 },
+        { id: "tr42", icon: "🪁", name: "Vysoko v oblacích", tip: "Získej alespoň 90 bodů", check: (m) => m.points >= 90 },
+        { id: "tr43", icon: "🏔️", name: "Na vrcholu", tip: "Získej alespoň 130 bodů", check: (m) => m.points >= 130 },
+        { id: "tr44", icon: "🌋", name: "Sopka bodů", tip: "Získej alespoň 180 bodů", check: (m) => m.points >= 180 },
+        { id: "tr45", icon: "💎", name: "Diamantový fond", tip: "Měj v bezpečném fondu alespoň 100 bodů", check: (m) => m.safeInvested >= 100 },
+        { id: "tr46", icon: "🎰", name: "Šťastná ruka", tip: "Měj v rizikovém fondu alespoň 100 bodů", check: (m) => m.riskInvested >= 100 },
+        { id: "tr47", icon: "🧳", name: "Cestovatel", tip: "Získej alespoň 110 bodů", check: (m) => m.points >= 110 },
+        { id: "tr48", icon: "🎼", name: "Harmonický rytmus", tip: "Splň alespoň 11 úkolů", check: (m, st) => countDoneTasks(m.id, st) >= 11 },
+        { id: "tr49", icon: "🧲", name: "Magnet na body", tip: "Získej alespoň 140 bodů", check: (m) => m.points >= 140 },
+        { id: "tr50", icon: "🥇", name: "Padesátá trofej", tip: "Dosáhni alespoň 250 bodů", check: (m) => m.points >= 250 },
+        { id: "tr51", icon: "🌌", name: "Galaktický běžec", tip: "Splň alespoň 18 úkolů", check: (m, st) => countDoneTasks(m.id, st) >= 18 },
+        { id: "tr52", icon: "👑", name: "Absolutní legenda", tip: "Dosáhni alespoň 600 bodů", check: (m) => m.points >= 600 }
+      ];
+
+      function countDoneTasks(memberId, st) {
+        return (st.tasks || []).filter((t) => t.memberId === memberId && t.completed).length;
+      }
+
+      function earnedPointsFromTasks(memberId, st) {
+        return (st.tasks || [])
+          .filter((t) => t.memberId === memberId && t.completed)
+          .reduce((sum, t) => sum + Number(t.points || 0), 0);
+      }
+
+      function getWeekKey(offsetWeeks) {
+        const d = new Date();
+        d.setHours(0, 0, 0, 0);
+        const day = (d.getDay() + 6) % 7;
+        d.setDate(d.getDate() - day + (offsetWeeks || 0) * 7);
+        return d.toISOString().slice(0, 10);
+      }
+
+      function createSampleState() {
+        return {
+          familyName: "Rodina Novákova",
+          familyCode: "RODINA-4829",
+          parentPin: "1234",
+          familySetupDone: false,
+          activeMemberId: "m1",
+          activeTab: "board",
+          weekOffset: 0,
+          lastInterestWeekKey: "",
+          updatedAt: Date.now(),
+          rev: 1,
+          cloudConfig: {
+            endpointUrl: "https://api.jsonbin.io/v3/b",
+            apiKey: "",
+            binId: "",
+            pollIntervalSec: 5
+          },
+          memberProgress: {},
+          activityLog: [],
+          members: [
+            { id: "m1", name: "Tereza (10 let)", pin: "", role: "child", color: "#2563eb", points: 85, safeInvested: 40, riskInvested: 30 },
+            { id: "m2", name: "Kuba (5 let)", pin: "1111", role: "child", color: "#16a34a", points: -12, safeInvested: 15, riskInvested: 10 },
+            { id: "m3", name: "Maminka", pin: "1234", role: "parent", color: "#9333ea", points: 120, safeInvested: 50, riskInvested: 20 }
+          ],
+          investmentHistory: [
+            { weekLabel: "Týden 1", safe: 90, risk: 50 },
+            { weekLabel: "Týden 2", safe: 96, risk: 54 },
+            { weekLabel: "Týden 3", safe: 100, risk: 52 },
+            { weekLabel: "Týden 4", safe: 105, risk: 60 }
+          ],
+          backlog: [
+            { id: "b1", title: "Vysát obývák nebo pokoj", points: 15 },
+            { id: "b2", title: "Složit čisté prádlo do komínků", points: 12 }
+          ],
+          tasks: [
+            { id: "t1", memberId: "m1", title: "Vyklidit myčku nádobí", points: 12, completed: false, pendingApproval: false },
+            { id: "t2", memberId: "m2", title: "Ustlat postel", points: 5, completed: false, pendingApproval: false }
+          ],
+          benefits: DEFAULT_BENEFITS.map((b) => ({ ...b })),
+          sanctions: DEFAULT_SANCTIONS.map((s) => ({ ...s })),
+          sanctionLog: [],
+          benefitRequests: []
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            const init = createSampleState();
+            init.familySetupDone = false;
+            return init;
+          }
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.members) || !parsed.members.length) {
+            const init = createSampleState();
+            init.familySetupDone = false;
+            return init;
+          }
+          if (!Array.isArray(parsed.benefitRequests)) parsed.benefitRequests = [];
+          if (!Array.isArray(parsed.benefits) || parsed.benefits.length < 50) {
+            const existingMap = new Map((parsed.benefits || []).map((b) => [b.id, b]));
+            const merged = DEFAULT_BENEFITS.map((b) => existingMap.get(b.id) || { ...b });
+            for (const b of (parsed.benefits || [])) {
+              if (!merged.some((x) => x.id === b.id)) merged.unshift(b);
+            }
+            parsed.benefits = merged;
+          }
+          if (!Array.isArray(parsed.sanctions) || !parsed.sanctions.length) {
+            parsed.sanctions = DEFAULT_SANCTIONS.map((s) => ({ ...s }));
+          }
+          if (!Array.isArray(parsed.sanctionLog)) parsed.sanctionLog = [];
+          if (!Array.isArray(parsed.investmentHistory) || !parsed.investmentHistory.length) {
+            parsed.investmentHistory = [
+              { weekLabel: "Týden 1", safe: 80, risk: 40 },
+              { weekLabel: "Týden 2", safe: 92, risk: 52 },
+              { weekLabel: "Týden 3", safe: 105, risk: 60 }
+            ];
+          }
+          if (typeof parsed.weekOffset !== "number") parsed.weekOffset = 0;
+          if (typeof parsed.lastInterestWeekKey !== "string") parsed.lastInterestWeekKey = "";
+          if (typeof parsed.updatedAt !== "number") parsed.updatedAt = Date.now();
+          if (typeof parsed.rev !== "number") parsed.rev = 1;
+          if (!parsed.cloudConfig || typeof parsed.cloudConfig !== "object") {
+            parsed.cloudConfig = { endpointUrl: "https://api.jsonbin.io/v3/b", apiKey: "", binId: "", pollIntervalSec: 5 };
+          }
+          if (!parsed.memberProgress || typeof parsed.memberProgress !== "object") parsed.memberProgress = {};
+          if (!Array.isArray(parsed.activityLog)) parsed.activityLog = [];
+          if (typeof parsed.familySetupDone !== "boolean") {
+            parsed.familySetupDone = true;
+          }
+          if (parsed.activeTab === "sanctions") {
+            const active = parsed.members.find((m) => m.id === parsed.activeMemberId) || parsed.members[0];
+            if (!active || active.role !== "parent") {
+              parsed.activeTab = "board";
+            }
+          }
+          return parsed;
+        } catch (err) {
+          const init = createSampleState();
+          init.familySetupDone = false;
+          return init;
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignorovat chybu úložiště
+        }
+      }
+
+      function ensureMemberProgress(memberId) {
+        if (!state.memberProgress || typeof state.memberProgress !== "object") {
+          state.memberProgress = {};
+        }
+        if (!Array.isArray(state.memberProgress[memberId])) {
+          state.memberProgress[memberId] = [];
+        }
+        return state.memberProgress[memberId];
+      }
+
+      function recordMemberProgress(memberId, text, deltaPoints) {
+        const mem = state.members.find((m) => m.id === memberId);
+        if (!mem) return;
+        const list = ensureMemberProgress(memberId);
+        const entry = {
+          id: "prg_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          memberId: mem.id,
+          memberName: mem.name,
+          text: String(text || ""),
+          deltaPoints: Number(deltaPoints || 0),
+          balanceAfter: Number(mem.points || 0),
+          time: new Date().toLocaleString("cs-CZ")
+        };
+        list.unshift(entry);
+        if (list.length > 40) state.memberProgress[memberId] = list.slice(0, 40);
+
+        if (!Array.isArray(state.activityLog)) state.activityLog = [];
+        state.activityLog.unshift(entry);
+        if (state.activityLog.length > 80) state.activityLog = state.activityLog.slice(0, 80);
+      }
+
+      function getRoomMirrorKey() {
+        const code = String(state.familyCode || "RODINA-4829").trim().toUpperCase();
+        return ROOM_MIRROR_PREFIX + code;
+      }
+
+      function writeRoomMirror(envelope) {
+        try {
+          localStorage.setItem(getRoomMirrorKey(), JSON.stringify(envelope));
+        } catch (e) {}
+      }
+
+      function readRoomMirror() {
+        try {
+          const raw = localStorage.getItem(getRoomMirrorKey());
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      async function pushStateToCloud() {
+        state.updatedAt = Date.now();
+        state.rev = (Number(state.rev) || 0) + 1;
+        saveState();
+
+        const cfg = state.cloudConfig || {};
+        const envelope = {
+          familyCode: state.familyCode,
+          updatedAt: state.updatedAt,
+          rev: state.rev,
+          data: JSON.parse(JSON.stringify(state))
+        };
+        writeRoomMirror(envelope);
+
+        if (!cfg.endpointUrl) return;
+
+        try {
+          if (cfg.endpointUrl.includes("jsonbin.io") && cfg.apiKey) {
+            if (cfg.binId) {
+              await fetch(`${cfg.endpointUrl}/${encodeURIComponent(cfg.binId)}`, {
+                method: "PUT",
+                headers: {
+                  "Content-Type": "application/json",
+                  "X-Master-Key": cfg.apiKey
+                },
+                body: JSON.stringify(envelope)
+              });
+            } else {
+              const res = await fetch(cfg.endpointUrl, {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  "X-Master-Key": cfg.apiKey,
+                  "X-Bin-Name": `rn_${state.familyCode}`
+                },
+                body: JSON.stringify(envelope)
+              });
+              if (res.ok) {
+                const json = await res.json();
+                if (json && json.metadata && json.metadata.id) {
+                  cfg.binId = json.metadata.id;
+                  saveState();
+                }
+              }
+            }
+          } else if (cfg.endpointUrl.startsWith("http") && !cfg.endpointUrl.includes("jsonbin.io")) {
+            await fetch(cfg.endpointUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(envelope)
+            });
+          }
+        } catch (err) {
+          // Při výpadku sítě zůstane uložený stav v localStorage a zrcadle
+        }
+      }
+
+      async function pullStateFromCloud(silent) {
+        const cfg = state.cloudConfig || {};
+        let remoteEnvelope = null;
+
+        try {
+          if (cfg.endpointUrl && cfg.endpointUrl.includes("jsonbin.io") && cfg.binId && cfg.apiKey) {
+            const res = await fetch(`${cfg.endpointUrl}/${encodeURIComponent(cfg.binId)}/latest`, {
+              headers: { "X-Master-Key": cfg.apiKey }
+            });
+            if (res.ok) {
+              const json = await res.json();
+              remoteEnvelope = json && json.record ? json.record : json;
+            }
+          } else if (cfg.endpointUrl && cfg.endpointUrl.startsWith("http") && !cfg.endpointUrl.includes("jsonbin.io")) {
+            const sep = cfg.endpointUrl.includes("?") ? "&" : "?";
+            const res = await fetch(`${cfg.endpointUrl}${sep}code=${encodeURIComponent(state.familyCode)}`);
+            if (res.ok) {
+              remoteEnvelope = await res.json();
+            }
+          }
+        } catch (err) {}
+
+        const mirrorEnvelope = readRoomMirror();
+        const candidate = remoteEnvelope && remoteEnvelope.data
+          ? remoteEnvelope
+          : (mirrorEnvelope && mirrorEnvelope.data ? mirrorEnvelope : null);
+
+        if (!candidate || !candidate.data || !Array.isArray(candidate.data.members) || !candidate.data.members.length) {
+          if (!silent) showToast("Žádná novější data k načtení.");
+          return false;
+        }
+
+        const remoteRev = Number(candidate.rev || candidate.data.rev || 0);
+        const remoteUpdated = Number(candidate.updatedAt || candidate.data.updatedAt || 0);
+        const curRev = Number(state.rev || 0);
+        const curUpdated = Number(state.updatedAt || 0);
+
+        if (remoteRev > curRev || (remoteRev === curRev && remoteUpdated > curUpdated)) {
+          const keepMemberId = state.activeMemberId;
+          const keepTab = state.activeTab;
+          const keepCloud = { ...cfg };
+          state = {
+            ...createSampleState(),
+            ...candidate.data,
+            familySetupDone: true,
+            cloudConfig: keepCloud
+          };
+          if (state.members.some((m) => m.id === keepMemberId)) {
+            state.activeMemberId = keepMemberId;
+          }
+          state.activeTab = keepTab;
+          saveState();
+          render();
+          if (!silent) showToast("Načteny aktuální změny.");
+          return true;
+        }
+
+        if (!silent) showToast("Máte aktuální verzi dat.");
+        return false;
+      }
+
+      function commitStateChange() {
+        saveState();
+        pushStateToCloud();
+      }
+
+      function encodeSnapshot() {
+        const json = JSON.stringify(state);
+        const bytes = new TextEncoder().encode(json);
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+
+      function decodeSnapshot(encoded) {
+        const norm = String(encoded || "").trim().replace(/-/g, "+").replace(/_/g, "/");
+        const pad = norm.length % 4 ? "=".repeat(4 - (norm.length % 4)) : "";
+        const bin = atob(norm + pad);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return JSON.parse(new TextDecoder().decode(bytes));
+      }
+
+      let state = loadState();
+      let toastMessage = "";
+      let toastTimer = null;
+      let modalConfig = null;
+      let benefitCategoryFilter = "Vše";
+      let benefitSearch = "";
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatNum(n) {
+        return Number(n || 0).toLocaleString("cs-CZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function getInitials(name) {
+        const clean = String(name || "").replace(/\([^)]*\)/g, "").trim();
+        const parts = clean.split(/\s+/).filter(Boolean);
+        return parts.length ? parts[0].slice(0, 2).toUpperCase() : "??";
+      }
+
+      function getActiveMember() {
+        return state.members.find((m) => m.id === state.activeMemberId) || state.members[0];
+      }
+
+      function showToast(msg) {
+        toastMessage = msg;
+        if (toastTimer) clearTimeout(toastTimer);
+        render();
+        toastTimer = setTimeout(() => {
+          toastMessage = "";
+          render();
+        }, 2500);
+      }
+
+      function runAsParent(onSuccess) {
+        const active = getActiveMember();
+        if (active && active.role === "parent") {
+          onSuccess();
+          commitStateChange();
+          render();
+          return;
+        }
+        requireParentPin(onSuccess);
+      }
+
+      function requireParentPin(onSuccess) {
+        modalConfig = {
+          title: "Rodičovský PIN",
+          bodyHtml: `
+            <p class="muted small">Zadejte rodičovský PIN pro ověření.</p>
+            <input id="parentPinInput" type="password" placeholder="Zadejte PIN" />
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+              <button id="cancelPinBtn" class="btn">Zrušit</button>
+              <button id="confirmPinBtn" class="btn btn-primary">Potvrdit</button>
+            </div>
+          `,
+          afterRender: () => {
+            const cancel = document.getElementById("cancelPinBtn");
+            const confirm = document.getElementById("confirmPinBtn");
+            if (cancel) cancel.addEventListener("click", () => { modalConfig = null; render(); });
+            if (confirm) {
+              confirm.addEventListener("click", () => {
+                const val = (document.getElementById("parentPinInput")?.value || "").trim();
+                if (val === String(state.parentPin)) {
+                  modalConfig = null;
+                  onSuccess();
+                  commitStateChange();
+                  render();
+                } else {
+                  showToast("Nesprávný rodičovský PIN.");
+                }
+              });
+            }
+          }
+        };
+        render();
+      }
+
+      function removeMemberById(memberId) {
+        if (state.members.length <= 1) {
+          showToast("V rodině musí zůstat alespoň jeden člen.");
+          return false;
+        }
+        const idx = state.members.findIndex((m) => m.id === memberId);
+        if (idx === -1) return false;
+        const removed = state.members.splice(idx, 1)[0];
+        state.tasks = state.tasks.filter((t) => t.memberId !== removed.id);
+        state.benefitRequests = state.benefitRequests.filter((r) => r.memberId !== removed.id);
+        state.sanctionLog = state.sanctionLog.filter((s) => s.memberId !== removed.id);
+        if (state.activeMemberId === removed.id) {
+          state.activeMemberId = state.members[0].id;
+        }
+        commitStateChange();
+        showToast(`Odebrán člen: ${removed.name}`);
+        return true;
+      }
+
+      function openSyncAndConnectModal() {
+        const cfg = state.cloudConfig || { endpointUrl: "https://api.jsonbin.io/v3/b", apiKey: "", binId: "", pollIntervalSec: 5 };
+        const codeSnapshot = "RN1:" + encodeSnapshot();
+        const active = getActiveMember();
+        const myProg = ensureMemberProgress(active.id);
+
+        modalConfig = {
+          title: "🔗 Propojení a postup členů",
+          bodyHtml: `
+            <p class="muted small">Přiřazení, potvrzení úkolů i další akce se ukládají do <code>${STORAGE_KEY}</code> a sdílejí pod stejným <strong>Kódem rodiny</strong>.</p>
+
+            <div class="form-row">
+              <div>
+                <label class="small muted">Kód rodiny</label>
+                <input id="syncFamilyCode" type="text" value="${escapeHtml(state.familyCode)}" />
+              </div>
+              <div>
+                <label class="small muted">Bin / záznam ID (volitelné)</label>
+                <input id="syncBinId" type="text" value="${escapeHtml(cfg.binId || "")}" placeholder="ID záznamu" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label class="small muted">API klíč (volitelné pro cloud)</label>
+                <input id="syncApiKey" type="password" value="${escapeHtml(cfg.apiKey || "")}" placeholder="Volitelný API klíč" />
+              </div>
+              <div>
+                <label class="small muted">Interval obnovy (s)</label>
+                <input id="syncPollSec" type="number" min="2" max="60" value="${Number(cfg.pollIntervalSec || 5)}" />
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+              <button id="saveSyncSettingsBtn" class="btn btn-sm btn-primary">Uložit propojení</button>
+              <button id="pushSyncNowBtn" class="btn btn-sm btn-success">Odeslat stav teď</button>
+              <button id="pullSyncNowBtn" class="btn btn-sm">Stáhnout změny teď</button>
+            </div>
+
+            <div class="catalog-item" style="flex-direction:column;align-items:stretch;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <strong>Přenosový kód stavu</strong>
+                <button id="copyCodeBtn" class="btn btn-sm">Kopírovat kód</button>
+              </div>
+              <textarea id="exportCodeArea" rows="2" readonly style="margin-top:6px;font-size:0.75rem;font-family:monospace;">${escapeHtml(codeSnapshot)}</textarea>
+            </div>
+
+            <div class="catalog-item" style="flex-direction:column;align-items:stretch;">
+              <strong>Načíst přenosový kód nebo JSON</strong>
+              <textarea id="importCodeArea" rows="2" placeholder="Vložte RN1:... kód nebo JSON..." style="margin-top:6px;font-size:0.78rem;"></textarea>
+              <div style="display:flex;justify-content:flex-end;margin-top:6px;">
+                <button id="applyImportCodeBtn" class="btn btn-sm btn-success">Načíst data</button>
+              </div>
+            </div>
+
+            <h4 style="margin:12px 0 6px;">Postup člena: ${escapeHtml(active.name)}</h4>
+            ${myProg.length ? myProg.slice(0, 6).map((p) => `
+              <div class="catalog-item">
+                <div>
+                  <strong>${escapeHtml(p.text)}</strong>
+                  <div class="muted small">${escapeHtml(p.time)} · Zůstatek: ${formatNum(p.balanceAfter)} b.</div>
+                </div>
+                <span class="badge">${p.deltaPoints >= 0 ? "+" : ""}${formatNum(p.deltaPoints)} b.</span>
+              </div>
+            `).join("") : `<p class="muted small">Zatím bez zaznamenaného kroku.</p>`}
+          `,
+          afterRender: () => {
+            const saveSyncBtn = document.getElementById("saveSyncSettingsBtn");
+            const pushSyncBtn = document.getElementById("pushSyncNowBtn");
+            const pullSyncBtn = document.getElementById("pullSyncNowBtn");
+            const copyCodeBtn = document.getElementById("copyCodeBtn");
+            const applyImportBtn = document.getElementById("applyImportCodeBtn");
+
+            if (saveSyncBtn) {
+              saveSyncBtn.addEventListener("click", () => {
+                const fcode = (document.getElementById("syncFamilyCode")?.value || "").trim().toUpperCase();
+                const bid = (document.getElementById("syncBinId")?.value || "").trim();
+                const akey = (document.getElementById("syncApiKey")?.value || "").trim();
+                const poll = Math.max(2, Math.min(60, Number(document.getElementById("syncPollSec")?.value || 5)));
+                if (fcode) state.familyCode = fcode;
+                state.cloudConfig = {
+                  ...(state.cloudConfig || {}),
+                  endpointUrl: state.cloudConfig?.endpointUrl || "https://api.jsonbin.io/v3/b",
+                  binId: bid,
+                  apiKey: akey,
+                  pollIntervalSec: poll
+                };
+                commitStateChange();
+                showToast("Propojení uloženo.");
+                render();
+              });
+            }
+
+            if (pushSyncBtn) {
+              pushSyncBtn.addEventListener("click", () => {
+                commitStateChange();
+                showToast("Stav odeslán.");
+              });
+            }
+
+            if (pullSyncBtn) {
+              pullSyncBtn.addEventListener("click", () => {
+                pullStateFromCloud(false);
+              });
+            }
+
+            if (copyCodeBtn) {
+              copyCodeBtn.addEventListener("click", () => {
+                const txt = document.getElementById("exportCodeArea")?.value || "";
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                  navigator.clipboard.writeText(txt).then(
+                    () => showToast("Kód zkopírován."),
+                    () => showToast("Kód připraven ke zkopírování.")
+                  );
+                } else {
+                  showToast("Kód připraven ke zkopírování.");
+                }
+              });
+            }
+
+            if (applyImportBtn) {
+              applyImportBtn.addEventListener("click", () => {
+                const raw = (document.getElementById("importCodeArea")?.value || "").trim();
+                if (!raw) return showToast("Vložte kód nebo JSON.");
+                try {
+                  const parsed = raw.startsWith("{")
+                    ? JSON.parse(raw)
+                    : decodeSnapshot(raw.replace(/^RN1:/i, ""));
+                  if (!parsed || !Array.isArray(parsed.members) || !parsed.members.length) {
+                    return showToast("Neplatná data.");
+                  }
+                  state = { ...createSampleState(), ...parsed, familySetupDone: true };
+                  modalConfig = null;
+                  commitStateChange();
+                  showToast("Data načtena.");
+                  render();
+                } catch (e) {
+                  showToast("Nepodařilo se načíst data.");
+                }
+              });
+            }
+          }
+        };
+        render();
+      }
+
+      function openSettingsModal() {
+        requireParentPin(() => {
+          modalConfig = {
+            title: "⚙️ Nastavení rodiny a PINů",
+            bodyHtml: `
+              <div class="form-row">
+                <div>
+                  <label class="small muted">Název rodiny</label>
+                  <input id="cfgFamilyName" type="text" value="${escapeHtml(state.familyName)}" />
+                </div>
+                <div>
+                  <label class="small muted">Rodičovský PIN</label>
+                  <input id="cfgParentPin" type="text" value="${escapeHtml(state.parentPin)}" />
+                </div>
+              </div>
+
+              <h4 style="margin:12px 0 6px;">Členové rodiny</h4>
+              ${state.members.map((m) => `
+                <div class="catalog-item">
+                  <div>
+                    <strong>${escapeHtml(m.name)}</strong>
+                    <div class="muted small">Role: ${m.role === "parent" ? "Rodič" : "Dítě"} · Body: ${formatNum(m.points)} b. · PIN: ${m.pin ? "nastaven" : "bez PINu"}</div>
+                  </div>
+                  <div style="display:flex;gap:6px;align-items:center;">
+                    <input class="member-pin-edit" data-mid="${escapeHtml(m.id)}" type="text" value="${escapeHtml(m.pin || "")}" placeholder="PIN" style="width:76px;padding:4px 8px;font-size:0.8rem;" />
+                    ${state.members.length > 1 ? `<button class="btn btn-sm btn-danger cfg-remove-member" data-mid="${escapeHtml(m.id)}">Odebrat</button>` : ""}
+                  </div>
+                </div>
+              `).join("")}
+
+              <div class="form-row" style="margin-top:10px;">
+                <input id="newMemberName" type="text" placeholder="Nový člen (např. Tatínek nebo Adélka)" />
+                <select id="newMemberRole">
+                  <option value="child">Dítě</option>
+                  <option value="parent">Rodič</option>
+                </select>
+                <input id="newMemberPin" type="text" placeholder="PIN (volitelné)" />
+              </div>
+              <button id="addMemberCfgBtn" class="btn btn-sm btn-success" style="margin-bottom:12px;">+ Přidat člena</button>
+
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--border);">
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button id="openSetupBtn" class="btn btn-sm">Úvodní založení</button>
+                  <button id="resetSampleBtn" class="btn btn-sm btn-danger">Obnovit výchozí data</button>
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <button id="cancelCfgBtn" class="btn btn-sm">Zrušit</button>
+                  <button id="saveCfgBtn" class="btn btn-sm btn-primary">Uložit nastavení</button>
+                </div>
+              </div>
+            `,
+            afterRender: () => {
+              const cancelBtn = document.getElementById("cancelCfgBtn");
+              const saveBtn = document.getElementById("saveCfgBtn");
+              const addBtn = document.getElementById("addMemberCfgBtn");
+              const resetBtn = document.getElementById("resetSampleBtn");
+              const openSetupBtn = document.getElementById("openSetupBtn");
+
+              if (cancelBtn) {
+                cancelBtn.addEventListener("click", () => {
+                  modalConfig = null;
+                  render();
+                });
+              }
+
+              document.querySelectorAll(".cfg-remove-member").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                  const mid = btn.getAttribute("data-mid");
+                  if (removeMemberById(mid)) {
+                    openSettingsModal();
+                    render();
+                  }
+                });
+              });
+
+              if (addBtn) {
+                addBtn.addEventListener("click", () => {
+                  const name = (document.getElementById("newMemberName")?.value || "").trim();
+                  const role = document.getElementById("newMemberRole")?.value === "parent" ? "parent" : "child";
+                  const pin = (document.getElementById("newMemberPin")?.value || "").trim();
+                  if (!name) return showToast("Zadejte jméno nového člena.");
+                  const colors = ["#2563eb", "#16a34a", "#9333ea", "#ea580c", "#0891b2"];
+                  state.members.push({
+                    id: "m_" + Date.now(),
+                    name,
+                    role,
+                    pin,
+                    color: colors[state.members.length % colors.length],
+                    points: 0,
+                    safeInvested: 0,
+                    riskInvested: 0
+                  });
+                  commitStateChange();
+                  showToast(`Přidán člen: ${name}`);
+                  openSettingsModal();
+                  render();
+                });
+              }
+
+              if (saveBtn) {
+                saveBtn.addEventListener("click", () => {
+                  const fname = (document.getElementById("cfgFamilyName")?.value || "").trim();
+                  const ppin = (document.getElementById("cfgParentPin")?.value || "").trim();
+                  if (fname) state.familyName = fname;
+                  if (ppin) state.parentPin = ppin;
+                  document.querySelectorAll(".member-pin-edit").forEach((inp) => {
+                    const mem = state.members.find((x) => x.id === inp.getAttribute("data-mid"));
+                    if (mem) mem.pin = inp.value.trim();
+                  });
+                  modalConfig = null;
+                  commitStateChange();
+                  showToast("Nastavení uloženo.");
+                  render();
+                });
+              }
+
+              if (openSetupBtn) {
+                openSetupBtn.addEventListener("click", () => {
+                  state.familySetupDone = false;
+                  modalConfig = null;
+                  saveState();
+                  render();
+                });
+              }
+
+              if (resetBtn) {
+                resetBtn.addEventListener("click", () => {
+                  state = createSampleState();
+                  state.familySetupDone = true;
+                  modalConfig = null;
+                  commitStateChange();
+                  showToast("Načtena výchozí rodina.");
+                  render();
+                });
+              }
+            }
+          };
+        });
+      }
+
+      function switchMemberWithPin(targetId) {
+        const target = state.members.find((m) => m.id === targetId);
+        if (!target || target.id === getActiveMember().id) return;
+        if (!target.pin) {
+          state.activeMemberId = target.id;
+          saveState();
+          showToast(`Přepnuto na: ${target.name}`);
+          render();
+          return;
+        }
+        modalConfig = {
+          title: `PIN pro ${target.name}`,
+          bodyHtml: `
+            <p class="muted small">Zadejte PIN člena ${escapeHtml(target.name)}.</p>
+            <input id="memberPinInput" type="password" placeholder="Zadejte PIN" />
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+              <button id="cancelMemberPin" class="btn">Zrušit</button>
+              <button id="confirmMemberPin" class="btn btn-primary">Přepnout</button>
+            </div>
+          `,
+          afterRender: () => {
+            const cancel = document.getElementById("cancelMemberPin");
+            const confirm = document.getElementById("confirmMemberPin");
+            if (cancel) cancel.addEventListener("click", () => { modalConfig = null; render(); });
+            if (confirm) {
+              confirm.addEventListener("click", () => {
+                const val = (document.getElementById("memberPinInput")?.value || "").trim();
+                if (val === String(target.pin)) {
+                  state.activeMemberId = target.id;
+                  modalConfig = null;
+                  saveState();
+                  showToast(`Přihlášen: ${target.name}`);
+                  render();
+                } else {
+                  showToast("Nesprávný PIN člena.");
+                }
+              });
+            }
+          }
+        };
+        render();
+      }
+
+      function calculateWeeklyDeficitInterest(points) {
+        const num = Number(points || 0);
+        if (num >= 0) return 0;
+        return Math.round(Math.abs(num) * DEFICIT_WEEKLY_RATE * 100) / 100;
+      }
+
+      function applyWeeklyCycle(forceAdvanceWeek) {
+        if (forceAdvanceWeek) {
+          state.weekOffset = (state.weekOffset || 0) + 1;
+        }
+        const wkKey = getWeekKey(state.weekOffset || 0);
+        if (!forceAdvanceWeek && state.lastInterestWeekKey === wkKey) {
+          showToast("Týdenní úročení už bylo pro tento týden připsáno.");
+          return;
+        }
+
+        let totalDeficitCharged = 0;
+        for (const m of state.members) {
+          if (m.points < 0) {
+            const charge = calculateWeeklyDeficitInterest(m.points);
+            m.points = Math.round((m.points - charge) * 100) / 100;
+            totalDeficitCharged = Math.round((totalDeficitCharged + charge) * 100) / 100;
+            recordMemberProgress(m.id, "Týdenní úrok z deficitu (10 %)", -charge);
+          }
+          if (m.safeInvested > 0) {
+            m.safeInvested = Math.round(m.safeInvested * 1.01 * 100) / 100;
+          }
+          if (m.riskInvested > 0) {
+            const pct = (Math.random() * 0.15) - 0.05; // -5 % až +10 %
+            m.riskInvested = Math.max(0, Math.round(m.riskInvested * (1 + pct) * 100) / 100);
+          }
+        }
+
+        const totalSafe = state.members.reduce((s, m) => s + Number(m.safeInvested || 0), 0);
+        const totalRisk = state.members.reduce((s, m) => s + Number(m.riskInvested || 0), 0);
+        state.investmentHistory.push({
+          weekLabel: "Týden " + (state.investmentHistory.length + 1),
+          safe: Math.round(totalSafe * 100) / 100,
+          risk: Math.round(totalRisk * 100) / 100
+        });
+        if (state.investmentHistory.length > 16) {
+          state.investmentHistory = state.investmentHistory.slice(-16);
+        }
+
+        state.lastInterestWeekKey = wkKey;
+        commitStateChange();
+        showToast(
+          totalDeficitCharged > 0
+            ? `Proběhl týdenní cyklus: 10% úrok z deficitu −${formatNum(totalDeficitCharged)} b. a přepočet fondů.`
+            : "Proběhl týdenní cyklus a přepočet fondů."
+        );
+        render();
+      }
+
+      function renderQrSvg(code) {
+        const size = 21;
+        const cell = 7;
+        const pad = 10;
+        const total = size * cell + pad * 2;
+        let hash = 2166136261;
+        for (let i = 0; i < code.length; i++) {
+          hash ^= code.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        let rects = `<rect x="0" y="0" width="${total}" height="${total}" fill="#ffffff" rx="8"/>`;
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            const finder =
+              (r < 7 && c < 7) ||
+              (r < 7 && c >= size - 7) ||
+              (r >= size - 7 && c < 7);
+            const on = finder
+              ? (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4))
+              : (((hash ^ (r * 37 + c * 17)) >>> 0) % 3 === 0);
+            if (on) {
+              rects += `<rect x="${pad + c * cell}" y="${pad + r * cell}" width="${cell}" height="${cell}" fill="#0f172a"/>`;
+            }
+          }
+        }
+        return `<svg viewBox="0 0 ${total} ${total}" style="width:100%;max-width:180px;height:auto;display:block;margin:0 auto;" aria-label="QR kód rodiny">${rects}</svg>`;
+      }
+
+      function renderKidHero(member) {
+        const estInterest = calculateWeeklyDeficitInterest(member.points);
+        return `
+          <div class="kid-hero">
+            <div>
+              <div style="font-size:1.1rem;font-weight:800;">Ahoj, ${escapeHtml(member.name)}! 👋</div>
+              <div class="muted small">Sbírej body za úkoly, zkus spoření nebo si vyber odměnu.</div>
+              ${member.points < 0 ? `<div class="small" style="color:#dc2626;font-weight:700;margin-top:4px;">Deficit (kontokorent): odhad týdenního úroku 10 % je −${formatNum(estInterest)} b.</div>` : ""}
+            </div>
+            <div style="text-align:right;">
+              <div class="small muted">Moje body</div>
+              <div class="kid-points-big" style="color:${member.points < 0 ? "#dc2626" : "#16a34a"};">${formatNum(member.points)} b.</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderSetupScreen() {
+        return `
+          <div class="card" style="max-width:680px;margin:16px auto;">
+            <h2>🏠 Založení rodiny</h2>
+            <p class="muted">Vytvořte si vlastní rodinnou nástěnku, nastavte rodičovský PIN a přidejte členy rodiny.</p>
+
+            <div class="form-row">
+              <div>
+                <label class="small muted">Název rodiny</label>
+                <input id="setupFamilyName" type="text" value="${escapeHtml(state.familyName)}" placeholder="Např. Rodina Novákova" />
+              </div>
+              <div>
+                <label class="small muted">Rodičovský PIN</label>
+                <input id="setupParentPin" type="password" value="" placeholder="Např. 1234" />
+              </div>
+            </div>
+
+            <h3 style="margin-top:14px;">Členové rodiny</h3>
+            <div id="setupMembersList">
+              ${state.members.map((m, idx) => `
+                <div class="catalog-item">
+                  <div>
+                    <strong>${escapeHtml(m.name)}</strong>
+                    <div class="muted small">Role: ${m.role === "parent" ? "Rodič" : "Dítě"} · Body: ${formatNum(m.points)} b. · PIN: ${m.pin ? "nastaven" : "bez PINu"}</div>
+                  </div>
+                  ${state.members.length > 1 ? `<button class="btn btn-sm btn-danger setup-remove-member" data-idx="${idx}">Odebrat</button>` : ""}
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="form-row" style="margin-top:10px;">
+              <input id="setupMemberName" type="text" placeholder="Jméno člena (např. Dítě nebo Rodič)" />
+              <select id="setupMemberRole">
+                <option value="child">Dítě</option>
+                <option value="parent">Rodič</option>
+              </select>
+              <input id="setupMemberPin" type="password" placeholder="PIN (volitelné)" />
+            </div>
+            <button id="setupAddMemberBtn" class="btn btn-sm btn-success" style="margin-bottom:14px;">+ Přidat člena</button>
+
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:12px;border-top:1px solid var(--border);">
+              <button id="setupLoadSampleBtn" class="btn btn-sm">Načíst ukázkovou rodinu</button>
+              <button id="setupFinishBtn" class="btn btn-primary">Dokončit a otevřít nástěnku</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderBoard() {
+        const active = getActiveMember();
+        if (active && active.role === "child") {
+          const myTasks = state.tasks.filter((t) => t.memberId === active.id);
+          return `
+            ${renderKidHero(active)}
+            <div class="grid-2">
+              <div class="card">
+                <h3>🎯 Úkoly v nabídce</h3>
+                ${state.backlog.length ? state.backlog.map((b) => `
+                  <div class="task-item">
+                    <div class="task-title">${escapeHtml(b.title)}</div>
+                    <div class="task-meta">
+                      <span>+${b.points} b.</span>
+                      <button class="btn btn-sm btn-primary take-btn" data-id="${escapeHtml(b.id)}">Vzít úkol</button>
+                    </div>
+                  </div>
+                `).join("") : `<p class="muted small">V nabídce teď nejsou žádné volné úkoly.</p>`}
+              </div>
+              <div class="card">
+                <h3>⭐ Moje úkoly</h3>
+                ${myTasks.length ? myTasks.map((t) => {
+                  const statusLabel = t.completed
+                    ? "Potvrzeno rodičem ✓"
+                    : (t.pendingApproval ? "Čeká na potvrzení rodičem" : "Hotovo!");
+                  const cardClass = t.completed ? "done" : (t.pendingApproval ? "pending" : "");
+                  return `
+                    <div class="task-item ${cardClass}">
+                      <div class="task-title">${escapeHtml(t.title)}</div>
+                      ${t.pendingApproval && !t.completed ? `<div class="small" style="color:#d97706;font-weight:700;margin-bottom:4px;">Čeká na potvrzení rodičem</div>` : ""}
+                      <div class="task-meta">
+                        <span>+${t.points} b.</span>
+                        <button class="btn btn-sm ${t.completed ? "btn-success" : (t.pendingApproval ? "btn" : "btn-success")} done-btn" data-id="${escapeHtml(t.id)}">${statusLabel}</button>
+                      </div>
+                    </div>
+                  `;
+                }).join("") : `<p class="muted small">Zatím nemáš žádné svoje úkoly.</p>`}
+              </div>
+            </div>
+          `;
+        }
+
+        const pendingReqs = state.benefitRequests.filter((r) => r.status === "pending");
+        const pendingChildTasks = state.tasks.filter((t) => {
+          const m = state.members.find((x) => x.id === t.memberId);
+          return t.pendingApproval && !t.completed && m && m.role === "child";
+        });
+
+        return `
+          ${pendingChildTasks.length ? `
+            <div class="card">
+              <h3>✅ Splněné úkoly dětí k potvrzení (${pendingChildTasks.length})</h3>
+              ${pendingChildTasks.map((t) => {
+                const mem = state.members.find((m) => m.id === t.memberId);
+                return `
+                  <div class="catalog-item">
+                    <div>
+                      <strong>${escapeHtml(mem ? mem.name : "Dítě")}</strong> splnil/a úkol <strong>${escapeHtml(t.title)}</strong> (+${formatNum(t.points)} b.)
+                    </div>
+                    <div style="display:flex;gap:6px;">
+                      <button class="btn btn-sm btn-success approve-task-btn" data-tid="${escapeHtml(t.id)}">Potvrdit</button>
+                      <button class="btn btn-sm btn-danger reject-task-btn" data-tid="${escapeHtml(t.id)}">Vrátit</button>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          ` : ""}
+          ${pendingReqs.length ? `
+            <div class="card">
+              <h3>⏳ Žádosti dětí o benefity ke schválení (${pendingReqs.length})</h3>
+              ${pendingReqs.map((req) => {
+                const mem = state.members.find((m) => m.id === req.memberId);
+                return `
+                  <div class="catalog-item">
+                    <div>
+                      <strong>${escapeHtml(mem ? mem.name : "Člen")}</strong> žádá o <strong>${escapeHtml(req.benefitTitle)}</strong> (${req.points} b.)
+                    </div>
+                    <div style="display:flex;gap:6px;">
+                      <button class="btn btn-sm btn-success approve-req-btn" data-req="${escapeHtml(req.id)}">Schválit</button>
+                      <button class="btn btn-sm btn-danger reject-req-btn" data-req="${escapeHtml(req.id)}">Zamítnout</button>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          ` : ""}
+          <div class="board-layout">
+            <div class="card">
+              <h3>📥 Zásobník úkolů</h3>
+              <div class="form-row">
+                <input id="newTaskTitle" type="text" placeholder="Název úkolu" />
+                <input id="newTaskPoints" type="number" value="10" min="1" max="500" />
+              </div>
+              <button id="addTaskBtn" class="btn btn-primary" style="width:100%;margin-bottom:12px;">+ Přidat do zásobníku</button>
+              ${state.backlog.map((b) => `
+                <div class="task-item">
+                  <div class="task-title">${escapeHtml(b.title)}</div>
+                  <div class="task-meta"><span>+${b.points} b.</span></div>
+                  <div class="task-actions">
+                    ${state.members.map((m) => `<button class="btn btn-sm assign-btn" data-b="${escapeHtml(b.id)}" data-m="${escapeHtml(m.id)}">→ ${escapeHtml(m.name.split(" ")[0])}</button>`).join("")}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="members-grid">
+              ${state.members.map((m) => {
+                const deficitEst = calculateWeeklyDeficitInterest(m.points);
+                return `
+                  <div class="member-col" style="border-top:4px solid ${escapeHtml(m.color)};">
+                    <div class="member-header">
+                      <div class="member-name">
+                        <span class="initials-badge" style="background:${escapeHtml(m.color)};">${escapeHtml(getInitials(m.name))}</span>
+                        <span>${escapeHtml(m.name)}</span>
+                      </div>
+                      <span class="points-pill ${m.points < 0 ? "negative" : ""}">${formatNum(m.points)} b.</span>
+                    </div>
+                    ${m.points < 0 ? `<div class="small" style="color:#dc2626;margin-bottom:8px;">Deficit: týdenní úrok 10 % = −${formatNum(deficitEst)} b.</div>` : ""}
+                    ${state.tasks.filter((t) => t.memberId === m.id).map((t) => `
+                      <div class="task-item ${t.completed ? "done" : (t.pendingApproval ? "pending" : "")}">
+                        <div class="task-title">${escapeHtml(t.title)}</div>
+                        ${t.pendingApproval && !t.completed ? `<div class="small" style="color:#d97706;font-weight:700;margin-bottom:4px;">Čeká na potvrzení rodičem</div>` : ""}
+                        <div class="task-meta">
+                          <span>+${t.points} b.</span>
+                          ${t.pendingApproval && !t.completed && m.role === "child"
+                            ? `<div style="display:flex;gap:4px;"><button class="btn btn-sm btn-success approve-task-btn" data-tid="${escapeHtml(t.id)}">Potvrdit</button><button class="btn btn-sm btn-danger reject-task-btn" data-tid="${escapeHtml(t.id)}">Vrátit</button></div>`
+                            : `<button class="btn btn-sm btn-success done-btn" data-id="${escapeHtml(t.id)}">${t.completed ? "Vrátit" : "✓ Splněno"}</button>`
+                          }
+                        </div>
+                      </div>
+                    `).join("") || `<p class="muted small">Žádné přiřazené úkoly.</p>`}
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderInvestmentsChart(history) {
+        const rows = history && history.length ? history : [{ weekLabel: "Týden 1", safe: 0, risk: 0 }];
+        const w = 640;
+        const h = 210;
+        const padL = 42;
+        const padR = 16;
+        const padT = 18;
+        const padB = 30;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+        const maxVal = Math.max(20, ...rows.map((r) => Math.max(Number(r.safe || 0), Number(r.risk || 0))));
+
+        const xFor = (i) => {
+          if (rows.length === 1) return padL + plotW / 2;
+          return padL + (i / (rows.length - 1)) * plotW;
+        };
+        const yFor = (val) => padT + plotH - (Math.max(0, Number(val || 0)) / maxVal) * plotH;
+
+        const safePts = rows.map((r, i) => `${xFor(i).toFixed(1)},${yFor(r.safe).toFixed(1)}`).join(" ");
+        const riskPts = rows.map((r, i) => `${xFor(i).toFixed(1)},${yFor(r.risk).toFixed(1)}`).join(" ");
+
+        const labels = rows.map((r, i) =>
+          `<text x="${xFor(i).toFixed(1)}" y="${h - 8}" text-anchor="middle" font-size="10" fill="#64748b">${escapeHtml(r.weekLabel)}</text>`
+        ).join("");
+
+        const dots = rows.map((r, i) =>
+          `<circle cx="${xFor(i).toFixed(1)}" cy="${yFor(r.safe).toFixed(1)}" r="3.5" fill="#16a34a"/>
+           <circle cx="${xFor(i).toFixed(1)}" cy="${yFor(r.risk).toFixed(1)}" r="3.5" fill="#ea580c"/>`
+        ).join("");
+
+        return `
+          <div class="chart-box">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:0.82rem;">
+              <strong>📈 Graf vývoje fondů</strong>
+              <span><span style="color:#16a34a;font-weight:700;">● Bezpečný (+1 %/týden)</span> · <span style="color:#ea580c;font-weight:700;">● Rizikový (−5 % až +10 %/týden)</span></span>
+            </div>
+            <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block;" aria-label="Graf vývoje investic">
+              <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#cbd5e1" stroke-width="1.2"/>
+              <line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="#cbd5e1" stroke-width="1.2"/>
+              <text x="${padL - 6}" y="${padT + 4}" text-anchor="end" font-size="10" fill="#64748b">${Math.round(maxVal)}</text>
+              <text x="${padL - 6}" y="${padT + plotH}" text-anchor="end" font-size="10" fill="#64748b">0</text>
+              <polyline fill="none" stroke="#16a34a" stroke-width="2.5" points="${safePts}"/>
+              <polyline fill="none" stroke="#ea580c" stroke-width="2.5" points="${riskPts}"/>
+              ${dots}
+              ${labels}
+            </svg>
+          </div>
+        `;
+      }
+
+      function renderInvestments() {
+        const m = getActiveMember();
+        const deficitCharge = calculateWeeklyDeficitInterest(m.points);
+        return `
+          ${m.role === "child" ? renderKidHero(m) : ""}
+          <div class="card">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+              <div>
+                <h3 style="margin:0;">📊 Investice a úročení</h3>
+                <div class="muted small">Záporný zůstatek (deficit) se úročí sazbou <strong>10 % týdně</strong> (aktuální odhad pro ${escapeHtml(m.name)}: ${m.points < 0 ? `−${formatNum(deficitCharge)} b./týden` : "0,00 b./týden"}).</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button id="applyInterestNowBtn" class="btn btn-sm">Připsat týdenní cyklus</button>
+                <button id="advanceNextWeekBtn" class="btn btn-sm btn-primary">Simulovat další týden (+1 týden)</button>
+              </div>
+            </div>
+            ${renderInvestmentsChart(state.investmentHistory)}
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3>🛡️ Bezpečný fond (+1 % týdně)</h3>
+              <p>Uloženo: <strong>${formatNum(m.safeInvested)} b.</strong></p>
+              <div class="form-row">
+                <input id="safeAmt" type="number" min="1" placeholder="Body" />
+                <button id="safeInBtn" class="btn btn-success">Vložit</button>
+                <button id="safeOutBtn" class="btn">Vybrat</button>
+              </div>
+            </div>
+            <div class="card">
+              <h3>🎲 Rizikový fond (−5 % až +10 % týdně)</h3>
+              <p>Uloženo: <strong>${formatNum(m.riskInvested)} b.</strong></p>
+              <div class="form-row">
+                <input id="riskAmt" type="number" min="1" placeholder="Body" />
+                <button id="riskInBtn" class="btn btn-primary">Vložit</button>
+                <button id="riskOutBtn" class="btn">Vybrat</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function openEditBenefitModal(benId) {
+        const ben = state.benefits.find((b) => b.id === benId);
+        if (!ben) return;
+        modalConfig = {
+          title: "✏️ Upravit benefit",
+          bodyHtml: `
+            <div class="form-row">
+              <div>
+                <label class="small muted">Název benefitu</label>
+                <input id="editBenTitle" type="text" value="${escapeHtml(ben.title)}" />
+              </div>
+              <div>
+                <label class="small muted">Cena v bodech</label>
+                <input id="editBenPoints" type="number" min="1" max="5000" value="${Number(ben.points || 10)}" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div>
+                <label class="small muted">Kategorie</label>
+                <input id="editBenCategory" type="text" value="${escapeHtml(ben.category || "Vlastní benefit")}" />
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+              <button id="cancelEditBenBtn" class="btn btn-sm">Zrušit</button>
+              <button id="saveEditBenBtn" class="btn btn-sm btn-primary">Uložit změny</button>
+            </div>
+          `,
+          afterRender: () => {
+            const cBtn = document.getElementById("cancelEditBenBtn");
+            const sBtn = document.getElementById("saveEditBenBtn");
+            if (cBtn) cBtn.addEventListener("click", () => { modalConfig = null; render(); });
+            if (sBtn) {
+              sBtn.addEventListener("click", () => {
+                const newTitle = (document.getElementById("editBenTitle")?.value || "").trim();
+                const newPts = Math.max(1, Number(document.getElementById("editBenPoints")?.value || ben.points));
+                const newCat = (document.getElementById("editBenCategory")?.value || ben.category || "Ostatní").trim();
+                if (!newTitle) return showToast("Zadejte název benefitu.");
+                ben.title = newTitle;
+                ben.points = newPts;
+                ben.category = newCat;
+                modalConfig = null;
+                commitStateChange();
+                showToast("Benefit upraven.");
+                render();
+              });
+            }
+          }
+        };
+        render();
+      }
+
+      function renderBenefits() {
+        const m = getActiveMember();
+        const isKid = m && m.role === "child";
+        const myPending = state.benefitRequests.filter((r) => r.memberId === m.id && r.status === "pending");
+        const categories = ["Vše", ...Array.from(new Set(state.benefits.map((b) => b.category || "Ostatní")))];
+
+        const filtered = state.benefits.filter((b) => {
+          const catOk = benefitCategoryFilter === "Vše" || (b.category || "Ostatní") === benefitCategoryFilter;
+          const q = benefitSearch.trim().toLowerCase();
+          const qOk = !q || b.title.toLowerCase().includes(q) || (b.category || "").toLowerCase().includes(q);
+          return catOk && qOk;
+        });
+
+        return `
+          ${isKid ? renderKidHero(m) : ""}
+          ${myPending.length ? `
+            <div class="card">
+              <h3>⏳ Moje žádosti čekající na schválení</h3>
+              ${myPending.map((r) => `
+                <div class="catalog-item">
+                  <strong>${escapeHtml(r.benefitTitle)}</strong>
+                  <span class="badge">Čeká na schválení rodičem · ${r.points} b.</span>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+
+          <div class="card">
+            <h3>➕ Vytvořit vlastní benefit</h3>
+            <div class="form-row">
+              <input id="newBenTitle" type="text" placeholder="Název vlastního benefitu" />
+              <input id="newBenCategory" type="text" placeholder="Kategorie (např. Zábava)" value="Vlastní benefit" />
+              <input id="newBenPoints" type="number" min="1" max="5000" value="25" />
+            </div>
+            <button id="addBenBtn" class="btn btn-primary">+ Přidat vlastní benefit</button>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+              <h3 style="margin:0;">🎁 Benefity za body (${state.benefits.length} v katalogu)</h3>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;min-width:240px;">
+                <input id="benSearchInput" type="text" value="${escapeHtml(benefitSearch)}" placeholder="Hledat benefit..." style="max-width:180px;" />
+                <select id="benCatSelect" style="max-width:190px;">
+                  ${categories.map((c) => `<option value="${escapeHtml(c)}" ${c === benefitCategoryFilter ? "selected" : ""}>${escapeHtml(c)}</option>`).join("")}
+                </select>
+              </div>
+            </div>
+
+            ${filtered.length ? filtered.map((b) => {
+              const hasPending = state.benefitRequests.some((r) => r.memberId === m.id && r.benefitId === b.id && r.status === "pending");
+              return `
+                <div class="catalog-item">
+                  <div>
+                    <strong>${escapeHtml(b.title)}</strong>
+                    <span class="muted small"> · ${escapeHtml(b.category)}</span>
+                    ${hasPending ? `<div class="small" style="color:#d97706;font-weight:700;margin-top:2px;">Čeká na schválení rodičem</div>` : ""}
+                  </div>
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <span class="badge">${b.points} b.</span>
+                    <button class="btn btn-sm edit-ben-btn" data-id="${escapeHtml(b.id)}">✏️ Upravit</button>
+                    <button class="btn btn-sm btn-success ben-btn" data-id="${escapeHtml(b.id)}">${isKid ? "Požádat o benefit" : "Vybrat benefit"}</button>
+                  </div>
+                </div>
+              `;
+            }).join("") : `<p class="muted small">Žádné benefity neodpovídají filtru.</p>`}
+          </div>
+        `;
+      }
+
+      function renderSanctions() {
+        const active = getActiveMember();
+        const isParent = active && active.role === "parent";
+        if (!isParent) {
+          return renderBoard();
+        }
+
+        return `
+          <div class="card">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+              <div>
+                <h3 style="margin:0;">⚠️ Sankční situace (${state.sanctions.length})</h3>
+                <div class="muted small">Sankce spravuje rodič. Záporný zůstatek funguje jako kontokorent s týdenním úrokem 10 %.</div>
+              </div>
+              <div style="min-width:200px;">
+                <select id="sanctionTargetMember" aria-label="Komu strhnout body">
+                  ${state.members.map((m) => `<option value="${escapeHtml(m.id)}" ${m.id === active.id ? "selected" : ""}>${escapeHtml(m.name)} (${formatNum(m.points)} b.)</option>`).join("")}
+                </select>
+              </div>
+            </div>
+
+            ${state.sanctions.map((s) => `
+              <div class="catalog-item">
+                <div>
+                  <strong>${escapeHtml(s.title)}</strong>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="badge badge-danger">−${s.points} b.</span>
+                  <button class="btn btn-sm btn-danger apply-sanction-btn" data-sid="${escapeHtml(s.id)}">Uplatnit sankci</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
+          ${state.sanctionLog.length ? `
+            <div class="card">
+              <h3>📋 Historie uplatněných sankcí</h3>
+              ${state.sanctionLog.slice(0, 15).map((entry) => {
+                const targetMem = state.members.find((m) => m.id === entry.memberId);
+                return `
+                  <div class="catalog-item">
+                    <div>
+                      <strong>${escapeHtml(targetMem ? targetMem.name : "Člen")}</strong> · ${escapeHtml(entry.title)}
+                      <div class="muted small">${escapeHtml(entry.time)}</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      <span class="badge badge-danger">−${formatNum(entry.points)} b.</span>
+                      <button class="btn btn-sm undo-sanction-btn" data-lid="${escapeHtml(entry.id)}">Stornovat</button>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          ` : ""}
+        `;
+      }
+
+      function computeTravelingTrophies() {
+        const candidates = state.members.filter((m) => m.role === "child");
+        const pool = candidates.length ? candidates : state.members;
+
+        let taskWinner = pool[0] || null;
+        let maxTasks = -1;
+        for (const m of pool) {
+          const c = countDoneTasks(m.id, state);
+          if (c > maxTasks) {
+            maxTasks = c;
+            taskWinner = m;
+          }
+        }
+
+        let pointsWinner = pool[0] || null;
+        let maxPts = -Infinity;
+        for (const m of pool) {
+          const p = earnedPointsFromTasks(m.id, state);
+          if (p > maxPts) {
+            maxPts = p;
+            pointsWinner = m;
+          }
+        }
+
+        return { taskWinner, maxTasks: Math.max(0, maxTasks), pointsWinner, maxPts: Math.max(0, maxPts) };
+      }
+
+      function renderTrophies() {
+        const m = getActiveMember();
+        const travel = computeTravelingTrophies();
+        const earnedCount = TROPHY_CATALOG.filter((tr) => tr.check(m, state)).length;
+
+        return `
+          ${m.role === "child" ? renderKidHero(m) : ""}
+          <div class="card">
+            <h3>🏆 Putovní poháry rodiny</h3>
+            <div class="travel-grid">
+              <div class="travel-card">
+                <div class="badge badge-gold">Putovní pohár · Nejvíce splněných úkolů</div>
+                <div style="font-size:1.15rem;font-weight:800;margin-top:8px;">🥇 ${escapeHtml(travel.taskWinner ? travel.taskWinner.name : "Nikdo")}</div>
+                <div class="muted small">Splněno úkolů: <strong>${travel.maxTasks}</strong></div>
+              </div>
+              <div class="travel-card">
+                <div class="badge badge-gold">Putovní pohár · Nejvíce vydělaných bodů</div>
+                <div style="font-size:1.15rem;font-weight:800;margin-top:8px;">👑 ${escapeHtml(travel.pointsWinner ? travel.pointsWinner.name : "Nikdo")}</div>
+                <div class="muted small">Vyděláno za úkoly: <strong>${formatNum(travel.maxPts)} b.</strong></div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+              <h3 style="margin:0;">🎖️ Sbírka trofejí (${earnedCount} / ${TROPHY_CATALOG.length})</h3>
+              <span class="badge">${TROPHY_CATALOG.length} trofejí celkem</span>
+            </div>
+            <div class="trophy-grid">
+              ${TROPHY_CATALOG.map((it) => {
+                const earned = it.check(m, state);
+                return `
+                  <div class="trophy-card ${earned ? "earned" : "locked"}">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <span style="font-size:1.35rem;">${it.icon}</span>
+                      <span class="small" style="font-weight:700;color:${earned ? "#16a34a" : "#64748b"};">${earned ? "Získáno ✓" : "Zamčeno"}</span>
+                    </div>
+                    <div style="font-weight:700;margin-top:4px;">${escapeHtml(it.name)}</div>
+                    <div class="small muted">${escapeHtml(it.tip)}</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>🕒 Postup jednotlivých členů</h3>
+            ${state.members.map((mem) => {
+              const list = ensureMemberProgress(mem.id);
+              const latest = list[0];
+              return `
+                <div class="catalog-item">
+                  <div>
+                    <strong>${escapeHtml(mem.name)}</strong> · Aktuální body: <strong>${formatNum(mem.points)} b.</strong>
+                    <div class="muted small">${latest ? `${escapeHtml(latest.text)} (${escapeHtml(latest.time)})` : "Zatím bez zaznamenaného kroku"}</div>
+                  </div>
+                  <span class="badge">Kroků: ${list.length}</span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      function renderModal() {
+        if (!modalConfig) return "";
+        return `
+          <div class="modal-backdrop">
+            <div class="modal-box">
+              <h3 style="margin-top:0;">${escapeHtml(modalConfig.title)}</h3>
+              ${modalConfig.bodyHtml || ""}
+              ${modalConfig.showDefaultClose !== false ? `
+                <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+                  <button id="closeModalBtn" class="btn">Zavřít</button>
+                </div>
+              ` : ""}
+            </div>
+          </div>
+        `;
+      }
+
+      function render() {
+        const root = document.getElementById("app");
+        if (!root) return;
+        try {
+          if (state.familySetupDone === false) {
+            root.innerHTML = `
+              <header class="app-header">
+                <div class="brand">
+                  <h1>🏠 Založení rodiny</h1>
+                </div>
+                <div class="header-actions">
+                  <button id="qrOpenBtn" class="btn" title="Zobrazit QR kód">📱 QR kód</button>
+                </div>
+              </header>
+              <main class="container">${renderSetupScreen()}</main>
+              ${renderModal()}
+              ${toastMessage ? `<div class="toast">${escapeHtml(toastMessage)}</div>` : ""}
+            `;
+
+            const qrSetupBtn = document.getElementById("qrOpenBtn");
+            if (qrSetupBtn) {
+              qrSetupBtn.addEventListener("click", () => {
+                modalConfig = {
+                  title: "QR kód rodiny",
+                  bodyHtml: `<div class="qr-wrap">${renderQrSvg(state.familyCode)}<strong>${escapeHtml(state.familyCode)}</strong></div>`
+                };
+                render();
+              });
+            }
+
+            const closeSetupModal = document.getElementById("closeModalBtn");
+            if (closeSetupModal) {
+              closeSetupModal.addEventListener("click", () => {
+                modalConfig = null;
+                render();
+              });
+            }
+
+            const addSetupMemBtn = document.getElementById("setupAddMemberBtn");
+            if (addSetupMemBtn) {
+              addSetupMemBtn.addEventListener("click", () => {
+                const name = (document.getElementById("setupMemberName")?.value || "").trim();
+                const role = document.getElementById("setupMemberRole")?.value === "parent" ? "parent" : "child";
+                const pin = (document.getElementById("setupMemberPin")?.value || "").trim();
+                if (!name) return showToast("Zadejte jméno člena.");
+                const colors = ["#2563eb", "#16a34a", "#9333ea", "#ea580c", "#0891b2"];
+                state.members.push({
+                  id: "m_" + Date.now(),
+                  name,
+                  role,
+                  pin,
+                  color: colors[state.members.length % colors.length],
+                  points: 0,
+                  safeInvested: 0,
+                  riskInvested: 0
+                });
+                saveState();
+                render();
+              });
+            }
+
+            document.querySelectorAll(".setup-remove-member").forEach((btn) => {
+              btn.addEventListener("click", () => {
+                const idx = Number(btn.getAttribute("data-idx"));
+                if (state.members.length > 1 && idx >= 0) {
+                  const target = state.members[idx];
+                  if (target) removeMemberById(target.id);
+                  render();
+                }
+              });
+            });
+
+            const loadSampleBtn = document.getElementById("setupLoadSampleBtn");
+            if (loadSampleBtn) {
+              loadSampleBtn.addEventListener("click", () => {
+                state = createSampleState();
+                state.familySetupDone = true;
+                commitStateChange();
+                showToast("Načtena ukázková rodina.");
+                render();
+              });
+            }
+
+            const finishBtn = document.getElementById("setupFinishBtn");
+            if (finishBtn) {
+              finishBtn.addEventListener("click", () => {
+                const fname = (document.getElementById("setupFamilyName")?.value || "").trim();
+                const ppin = (document.getElementById("setupParentPin")?.value || "").trim();
+                if (!fname) return showToast("Zadejte název rodiny.");
+                if (ppin) state.parentPin = ppin;
+                state.familyName = fname;
+                state.familySetupDone = true;
+                if (!state.members.some((m) => m.id === state.activeMemberId)) {
+                  state.activeMemberId = state.members[0].id;
+                }
+                commitStateChange();
+                showToast("Rodinná nástěnka založena.");
+                render();
+              });
+            }
+            return;
+          }
+
+          const active = getActiveMember();
+          const kidMode = active && active.role === "child";
+          const tab = state.activeTab;
+          const effectiveTab = (!kidMode || tab !== "sanctions") ? tab : "board";
+          if (effectiveTab !== state.activeTab) state.activeTab = effectiveTab;
+          const content =
+            effectiveTab === "investments" ? renderInvestments() :
+            effectiveTab === "benefits" ? renderBenefits() :
+            effectiveTab === "sanctions" ? renderSanctions() :
+            effectiveTab === "trophies" ? renderTrophies() :
+            renderBoard();
+
+          root.innerHTML = `
+            <header class="app-header">
+              <div class="brand">
+                <h1>🏠 ${escapeHtml(state.familyName)}</h1>
+              </div>
+              <nav class="nav-tabs">
+                <button class="tab-btn ${tab === "board" ? "active" : ""}" data-tab="board">${kidMode ? "Úkoly" : "Nástěnka"}</button>
+                <button class="tab-btn ${tab === "investments" ? "active" : ""}" data-tab="investments">Investice</button>
+                <button class="tab-btn ${tab === "benefits" ? "active" : ""}" data-tab="benefits">Benefity</button>
+                ${!kidMode ? `<button class="tab-btn ${tab === "sanctions" ? "active" : ""}" data-tab="sanctions">Sankce</button>` : ""}
+                <button class="tab-btn ${tab === "trophies" ? "active" : ""}" data-tab="trophies">Trofeje</button>
+              </nav>
+              <div class="header-actions">
+                <div class="active-switcher">
+                  <span class="initials-badge" style="background:${escapeHtml(active.color)};">${escapeHtml(getInitials(active.name))}</span>
+                  <select id="memberSwitch" aria-label="Přepnout člena">
+                    ${state.members.map((m) => `<option value="${escapeHtml(m.id)}" ${m.id === active.id ? "selected" : ""}>${escapeHtml(getInitials(m.name))} · ${escapeHtml(m.name)}</option>`).join("")}
+                  </select>
+                </div>
+                <button id="syncOpenBtn" class="btn" title="Propojení a postup členů">🔗 Propojit</button>
+                <button id="qrOpenBtn" class="btn" title="Zobrazit QR kód">📱 QR kód</button>
+                <button id="settingsOpenBtn" class="btn" title="Nastavení rodiny">⚙️</button>
+              </div>
+            </header>
+            <main class="container">${content}</main>
+            ${renderModal()}
+            ${toastMessage ? `<div class="toast">${escapeHtml(toastMessage)}</div>` : ""}
+          `;
+
+          if (modalConfig && typeof modalConfig.afterRender === "function") {
+            modalConfig.afterRender();
+          }
+
+          document.querySelectorAll(".tab-btn").forEach((b) => {
+            b.addEventListener("click", () => {
+              state.activeTab = b.getAttribute("data-tab");
+              saveState();
+              render();
+            });
+          });
+
+          const sw = document.getElementById("memberSwitch");
+          if (sw) {
+            sw.addEventListener("change", () => {
+              const chosen = sw.value;
+              sw.value = getActiveMember().id;
+              switchMemberWithPin(chosen);
+            });
+          }
+
+          const syncBtn = document.getElementById("syncOpenBtn");
+          if (syncBtn) {
+            syncBtn.addEventListener("click", () => {
+              openSyncAndConnectModal();
+            });
+          }
+
+          const qrBtn = document.getElementById("qrOpenBtn");
+          if (qrBtn) {
+            qrBtn.addEventListener("click", () => {
+              modalConfig = {
+                title: "QR kód rodiny",
+                bodyHtml: `<div class="qr-wrap">${renderQrSvg(state.familyCode)}<strong>${escapeHtml(state.familyCode)}</strong></div>`
+              };
+              render();
+            });
+          }
+
+          const cfgBtn = document.getElementById("settingsOpenBtn");
+          if (cfgBtn) {
+            cfgBtn.addEventListener("click", () => {
+              openSettingsModal();
+            });
+          }
+
+          const closeBtn = document.getElementById("closeModalBtn");
+          if (closeBtn) {
+            closeBtn.addEventListener("click", () => {
+              modalConfig = null;
+              render();
+            });
+          }
+
+          document.querySelectorAll(".take-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const id = btn.getAttribute("data-id");
+              const idx = state.backlog.findIndex((x) => x.id === id);
+              if (idx > -1) {
+                const item = state.backlog.splice(idx, 1)[0];
+                const actorId = getActiveMember().id;
+                state.tasks.unshift({ id: "t_" + Date.now(), memberId: actorId, title: item.title, points: item.points, completed: false, pendingApproval: false });
+                recordMemberProgress(actorId, "Převzat úkol: " + item.title, 0);
+                commitStateChange();
+                showToast("Úkol přidán do Moje úkoly.");
+                render();
+              }
+            });
+          });
+
+          document.querySelectorAll(".done-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const t = state.tasks.find((x) => x.id === btn.getAttribute("data-id"));
+              if (!t) return;
+              const actor = getActiveMember();
+              const mem = state.members.find((x) => x.id === t.memberId) || actor;
+
+              if (actor && actor.role === "child") {
+                if (t.completed) {
+                  showToast("Tento úkol už je potvrzen rodičem.");
+                  return;
+                }
+                t.pendingApproval = !t.pendingApproval;
+                recordMemberProgress(
+                  actor.id,
+                  t.pendingApproval ? "Odesláno ke schválení: " + t.title : "Zrušeno odeslání ke schválení: " + t.title,
+                  0
+                );
+                commitStateChange();
+                showToast(
+                  t.pendingApproval
+                    ? "Splnění úkolu odesláno ke schválení rodičem."
+                    : "Žádost o potvrzení úkolu zrušena."
+                );
+                render();
+                return;
+              }
+
+              runAsParent(() => {
+                if (t.pendingApproval && !t.completed) {
+                  t.pendingApproval = false;
+                  t.completed = true;
+                  mem.points += t.points;
+                  recordMemberProgress(mem.id, "Potvrzený úkol: " + t.title, t.points);
+                  showToast(`Splnění úkolu potvrzeno (+${t.points} b.).`);
+                } else {
+                  t.completed = !t.completed;
+                  t.pendingApproval = false;
+                  const delta = t.completed ? t.points : -t.points;
+                  mem.points += delta;
+                  recordMemberProgress(mem.id, (t.completed ? "Splněn úkol: " : "Vrácen úkol: ") + t.title, delta);
+                }
+              });
+            });
+          });
+
+          document.querySelectorAll(".approve-task-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const t = state.tasks.find((x) => x.id === btn.getAttribute("data-tid"));
+              if (!t) return;
+              runAsParent(() => {
+                const mem = state.members.find((m) => m.id === t.memberId) || getActiveMember();
+                t.pendingApproval = false;
+                t.completed = true;
+                mem.points += t.points;
+                recordMemberProgress(mem.id, "Potvrzený úkol: " + t.title, t.points);
+                showToast(`Úkol potvrzen, připsáno +${t.points} b.`);
+              });
+            });
+          });
+
+          document.querySelectorAll(".reject-task-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const t = state.tasks.find((x) => x.id === btn.getAttribute("data-tid"));
+              if (!t) return;
+              runAsParent(() => {
+                t.pendingApproval = false;
+                t.completed = false;
+                recordMemberProgress(t.memberId, "Vrácen úkol k dopracování: " + t.title, 0);
+                showToast("Úkol vrácen k dopracování.");
+              });
+            });
+          });
+
+          const addTaskBtn = document.getElementById("addTaskBtn");
+          if (addTaskBtn) {
+            addTaskBtn.addEventListener("click", () => {
+              const title = (document.getElementById("newTaskTitle")?.value || "").trim();
+              const pts = Number(document.getElementById("newTaskPoints")?.value || 10);
+              if (!title) return showToast("Zadejte název úkolu.");
+              state.backlog.unshift({ id: "b_" + Date.now(), title, points: Math.max(1, pts) });
+              commitStateChange();
+              render();
+            });
+          }
+
+          document.querySelectorAll(".assign-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const idx = state.backlog.findIndex((x) => x.id === btn.getAttribute("data-b"));
+              if (idx > -1) {
+                const item = state.backlog.splice(idx, 1)[0];
+                const targetM = btn.getAttribute("data-m");
+                state.tasks.unshift({ id: "t_" + Date.now(), memberId: targetM, title: item.title, points: item.points, completed: false, pendingApproval: false });
+                recordMemberProgress(targetM, "Přiřazen úkol: " + item.title, 0);
+                commitStateChange();
+                render();
+              }
+            });
+          });
+
+          const applyIntBtn = document.getElementById("applyInterestNowBtn");
+          if (applyIntBtn) {
+            applyIntBtn.addEventListener("click", () => applyWeeklyCycle(false));
+          }
+          const advWeekBtn = document.getElementById("advanceNextWeekBtn");
+          if (advWeekBtn) {
+            advWeekBtn.addEventListener("click", () => applyWeeklyCycle(true));
+          }
+
+          const bindFund = (inId, outId, amtId, field) => {
+            const inBtn = document.getElementById(inId);
+            const outBtn = document.getElementById(outId);
+            if (inBtn) {
+              inBtn.addEventListener("click", () => {
+                const amt = Number(document.getElementById(amtId)?.value || 0);
+                const mem = getActiveMember();
+                if (!amt || amt <= 0) return showToast("Zadejte kladný počet bodů.");
+                if (mem.points < amt) return showToast("Nedostatek bodů.");
+                mem.points -= amt;
+                mem[field] = Math.round((mem[field] + amt) * 100) / 100;
+                recordMemberProgress(mem.id, (field === "safeInvested" ? "Vklad do bezpečného fondu" : "Vklad do rizikového fondu"), -amt);
+                commitStateChange();
+                showToast(`Vloženo ${amt} b.`);
+                render();
+              });
+            }
+            if (outBtn) {
+              outBtn.addEventListener("click", () => {
+                const amt = Number(document.getElementById(amtId)?.value || 0);
+                const mem = getActiveMember();
+                if (!amt || amt <= 0) return showToast("Zadejte kladný počet bodů.");
+                if (mem[field] < amt) return showToast("Tolik bodů ve fondu není.");
+                mem[field] = Math.round((mem[field] - amt) * 100) / 100;
+                mem.points += amt;
+                recordMemberProgress(mem.id, (field === "safeInvested" ? "Výběr z bezpečného fondu" : "Výběr z rizikového fondu"), amt);
+                commitStateChange();
+                showToast(`Vybráno ${amt} b.`);
+                render();
+              });
+            }
+          };
+
+          bindFund("safeInBtn", "safeOutBtn", "safeAmt", "safeInvested");
+          bindFund("riskInBtn", "riskOutBtn", "riskAmt", "riskInvested");
+
+          const addBenBtn = document.getElementById("addBenBtn");
+          if (addBenBtn) {
+            addBenBtn.addEventListener("click", () => {
+              const title = (document.getElementById("newBenTitle")?.value || "").trim();
+              const cat = (document.getElementById("newBenCategory")?.value || "Vlastní benefit").trim();
+              const pts = Math.max(1, Number(document.getElementById("newBenPoints")?.value || 25));
+              if (!title) return showToast("Zadejte název benefitu.");
+              state.benefits.unshift({ id: "ben_" + Date.now(), title, category: cat || "Vlastní benefit", points: pts });
+              commitStateChange();
+              showToast(`Přidán benefit: ${title}`);
+              render();
+            });
+          }
+
+          const benSearchInput = document.getElementById("benSearchInput");
+          if (benSearchInput) {
+            benSearchInput.addEventListener("input", () => {
+              benefitSearch = benSearchInput.value;
+              render();
+            });
+          }
+
+          const benCatSelect = document.getElementById("benCatSelect");
+          if (benCatSelect) {
+            benCatSelect.addEventListener("change", () => {
+              benefitCategoryFilter = benCatSelect.value;
+              render();
+            });
+          }
+
+          document.querySelectorAll(".edit-ben-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              openEditBenefitModal(btn.getAttribute("data-id"));
+            });
+          });
+
+          document.querySelectorAll(".ben-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const ben = state.benefits.find((x) => x.id === btn.getAttribute("data-id"));
+              const mem = getActiveMember();
+              if (!ben || !mem) return;
+              if (mem.points < ben.points) {
+                return showToast(`Chybí ještě ${formatNum(ben.points - mem.points)} b.`);
+              }
+              if (mem.role === "child") {
+                state.benefitRequests.unshift({
+                  id: "req_" + Date.now(),
+                  memberId: mem.id,
+                  benefitId: ben.id,
+                  benefitTitle: ben.title,
+                  points: ben.points,
+                  status: "pending"
+                });
+                recordMemberProgress(mem.id, "Žádost o benefit: " + ben.title, 0);
+                commitStateChange();
+                showToast("Žádost odeslána – čeká na schválení rodičem.");
+                render();
+              } else {
+                runAsParent(() => {
+                  mem.points -= ben.points;
+                  recordMemberProgress(mem.id, "Vyčerpán benefit: " + ben.title, -ben.points);
+                  showToast(`Vyčerpán benefit: ${ben.title}`);
+                });
+              }
+            });
+          });
+
+          document.querySelectorAll(".approve-req-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const req = state.benefitRequests.find((r) => r.id === btn.getAttribute("data-req"));
+              if (!req) return;
+              runAsParent(() => {
+                const mem = state.members.find((m) => m.id === req.memberId);
+                if (!mem || mem.points < req.points) {
+                  showToast("Člen už nemá dostatek bodů.");
+                  return;
+                }
+                mem.points -= req.points;
+                req.status = "approved";
+                recordMemberProgress(mem.id, "Schválený benefit: " + req.benefitTitle, -req.points);
+                showToast(`Schváleno: ${req.benefitTitle}`);
+              });
+            });
+          });
+
+          document.querySelectorAll(".reject-req-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const req = state.benefitRequests.find((r) => r.id === btn.getAttribute("data-req"));
+              if (!req) return;
+              runAsParent(() => {
+                req.status = "rejected";
+                recordMemberProgress(req.memberId, "Zamítnutý benefit: " + req.benefitTitle, 0);
+                showToast("Žádost zamítnuta.");
+              });
+            });
+          });
+
+          document.querySelectorAll(".apply-sanction-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const sanc = state.sanctions.find((x) => x.id === btn.getAttribute("data-sid"));
+              const targetId = document.getElementById("sanctionTargetMember")?.value || getActiveMember().id;
+              const targetMem = state.members.find((m) => m.id === targetId);
+              if (!sanc || !targetMem) return;
+              runAsParent(() => {
+                targetMem.points -= sanc.points;
+                state.sanctionLog.unshift({
+                  id: "slog_" + Date.now(),
+                  memberId: targetMem.id,
+                  title: sanc.title,
+                  points: sanc.points,
+                  time: new Date().toLocaleString("cs-CZ")
+                });
+                recordMemberProgress(targetMem.id, "Sankce: " + sanc.title, -sanc.points);
+                showToast(`Uplatněna sankce −${sanc.points} b. (${targetMem.name})`);
+              });
+            });
+          });
+
+          document.querySelectorAll(".undo-sanction-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const idx = state.sanctionLog.findIndex((x) => x.id === btn.getAttribute("data-lid"));
+              if (idx === -1) return;
+              runAsParent(() => {
+                const entry = state.sanctionLog.splice(idx, 1)[0];
+                const mem = state.members.find((m) => m.id === entry.memberId);
+                if (mem) mem.points += entry.points;
+                recordMemberProgress(entry.memberId, "Stornována sankce: " + entry.title, entry.points);
+                showToast("Sankce stornována.");
+              });
+            });
+          });
+        } catch (err) {
+          root.innerHTML = `
+            <div class="container">
+              <div class="card">
+                <h3>Obnovení zobrazení</h3>
+                <p class="muted">${escapeHtml(err && err.message ? err.message : "Chyba vykreslení")}</p>
+                <button id="emergencyResetBtn" class="btn btn-primary">Načíst výchozí rodinu</button>
+              </div>
+            </div>
+          `;
+          const em = document.getElementById("emergencyResetBtn");
+          if (em) {
+            em.addEventListener("click", () => {
+              state = createSampleState();
+              state.familySetupDone = true;
+              saveState();
+              render();
+            });
+          }
+        }
+      }
+
+      const pollMs = Math.max(2000, Number(state.cloudConfig?.pollIntervalSec || 5) * 1000);
+      setInterval(() => {
+        if (document.visibilityState === "visible" && !modalConfig && state.familySetupDone !== false) {
+          pullStateFromCloud(true);
+        }
+      }, pollMs);
+
+      render();
+    })();
+  </script>
+</body>
+</html>
